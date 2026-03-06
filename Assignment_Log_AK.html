@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment Log — Aizaz Khan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f3f0;
+  --surface: #ffffff;
+  --border: #e0dbd4;
+  --border-mid: #cec8c0;
+  --text: #1c1a17;
+  --text-2: #5c574f;
+  --text-3: #9c9890;
+  --navy: #1e3a5f;
+  --navy-mid: #2c4a6e;
+  --navy-pale: #f0f5fb;
+  --brown: #4a3520;
+  --brown-mid: #6b4e2e;
+  --green: #1a6e34;
+  --blue: #1a4f99;
+  --amber: #8a5500;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,.16), 0 4px 12px rgba(0,0,0,.08);
+  --radius: 8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:13.5px;line-height:1.6;min-height:100vh;}
+
+/* HEADER */
+.site-header{background:var(--navy);padding:0 36px;display:flex;align-items:stretch;position:sticky;top:0;z-index:50;box-shadow:0 2px 16px rgba(0,0,0,.28);}
+.header-brand{padding:16px 28px 16px 0;border-right:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:center;flex-shrink:0;}
+.header-brand h1{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#fff;letter-spacing:-.2px;line-height:1.15;}
+.header-brand p{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.9px;text-transform:uppercase;margin-top:3px;}
+.nav-tabs{display:flex;align-items:stretch;padding:0 24px;flex:1;}
+.nav-tab{display:flex;align-items:center;gap:8px;padding:0 18px;font-size:12px;font-weight:500;color:rgba(255,255,255,.5);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;transition:all .18s;letter-spacing:.3px;white-space:nowrap;}
+.nav-tab:hover{color:rgba(255,255,255,.82);}
+.nav-tab.active{color:#fff;border-bottom-color:#6ea8d8;}
+.tab-count{background:rgba(255,255,255,.14);color:rgba(255,255,255,.65);font-size:10px;padding:1px 7px;border-radius:20px;font-weight:600;}
+.nav-tab.active .tab-count{background:rgba(255,255,255,.24);color:#fff;}
+.header-actions{display:flex;align-items:center;padding:0 0 0 16px;margin-left:auto;}
+.btn-add{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);color:#fff;padding:7px 16px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .18s;}
+.btn-add:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.32);}
+.btn-add .plus{font-size:17px;line-height:1;font-weight:300;}
+
+/* CONTROLS */
+.controls-bar{padding:12px 36px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.search-wrap{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:7px 12px;min-width:200px;max-width:280px;transition:border-color .18s,box-shadow .18s;}
+.search-wrap:focus-within{border-color:var(--navy-mid);box-shadow:0 0 0 3px rgba(44,74,110,.1);background:#fff;}
+.search-wrap svg{color:var(--text-3);flex-shrink:0;}
+.search-wrap input{border:none;outline:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:12.5px;color:var(--text);width:100%;}
+.search-wrap input::placeholder{color:var(--text-3);}
+.filter-group{display:flex;gap:3px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:3px;}
+.filter-btn{padding:5px 13px;border-radius:4px;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;cursor:pointer;color:var(--text-2);transition:all .15s;}
+.filter-btn:hover:not(.f-active){background:var(--border);color:var(--text);}
+.filter-btn.f-active{background:var(--text);color:#fff;}
+.sector-chips{display:flex;gap:5px;flex-wrap:wrap;}
+.chip{padding:4px 11px;border-radius:20px;border:1px solid var(--border);background:var(--surface);font-size:11px;font-weight:500;cursor:pointer;color:var(--text-2);transition:all .15s;}
+.chip:hover:not(.chip-on){border-color:var(--border-mid);color:var(--text);}
+.chip.chip-on{background:var(--text);color:#fff;border-color:var(--text);}
+.record-count{margin-left:auto;font-size:11px;color:var(--text-3);letter-spacing:.3px;}
+
+/* CONTENT */
+.content{padding:26px 36px 60px;}
+.client-section{margin-bottom:34px;}
+.client-heading{display:flex;align-items:center;gap:14px;margin-bottom:2px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.client-heading .badge{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;}
+.badge.zaia{color:var(--navy-mid);}
+.badge.kh{color:var(--brown-mid);}
+.client-heading .stripe{flex:1;height:1px;background:var(--border);}
+.client-heading .count{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--text-3);}
+
+/* TABLE */
+.tbl-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);}
+table{width:100%;border-collapse:collapse;background:var(--surface);}
+thead tr{background:#f8f6f3;border-bottom:1px solid var(--border);}
+th{padding:9px 13px;font-size:10px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--text-3);text-align:left;white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);transition:background .12s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#faf9f7;}
+tbody tr:nth-child(even){background:#fdfcfb;}
+tbody tr:nth-child(even):hover{background:#faf9f7;}
+td{padding:11px 13px;vertical-align:top;}
+.td-num{text-align:center;font-size:11px;font-weight:700;color:var(--navy-mid);padding-top:13px;width:36px;}
+.td-num.kh{color:var(--brown-mid);}
+.title-main{font-size:12.5px;font-weight:500;color:var(--text);line-height:1.4;}
+.title-sub{font-size:11.5px;color:var(--text-2);margin-top:3px;line-height:1.45;}
+.sector-pill{display:inline-block;padding:2px 9px;border-radius:3px;font-size:10px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;}
+.s-infrastructure{background:#deeeff;color:#1a4a80;}
+.s-transport{background:#fce4f3;color:#80205a;}
+.s-energy{background:#fff0d8;color:#7a4500;}
+.s-health{background:#eae0ff;color:#4a1a90;}
+.s-policy{background:#fff3d8;color:#7a5000;}
+.s-advisory{background:#e0f8ee;color:#1a6040;}
+.s-industrial{background:#e0f5f5;color:#1a5555;}
+.s-finance{background:#e8f0e0;color:#3a5a1a;}
+.s-operational{background:#f5e8d8;color:#6a3a10;}
+.deliver-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.dtag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:10.5px;color:var(--text-2);background:var(--bg);border:1px solid var(--border);white-space:nowrap;}
+.status-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;white-space:nowrap;}
+.status-badge::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.st-completed{color:var(--green);}
+.st-completed::before{background:var(--green);}
+.st-submitted{color:var(--blue);}
+.st-submitted::before{background:var(--blue);}
+.st-on-going,.st-ongoing{color:var(--amber);}
+.st-on-going::before,.st-ongoing::before{background:var(--amber);}
+.st-operational{color:#5a3a10;}
+.st-operational::before{background:#8a5a20;}
+.date-cell{font-size:11.5px;color:var(--text-2);white-space:nowrap;}
+.notes-cell{font-size:11px;color:var(--text-2);line-height:1.4;}
+.row-actions{display:flex;gap:4px;}
+.btn-edit,.btn-del{padding:3px 9px;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:10.5px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--bg);transition:all .15s;}
+.btn-edit{color:var(--text-2);}
+.btn-edit:hover{background:var(--navy-pale);border-color:var(--navy-mid);color:var(--navy);}
+.btn-del{color:#c0392b;border-color:#f0d0cc;}
+.btn-del:hover{background:#fff0ee;border-color:#e08070;}
+.empty-state{padding:48px 24px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text-3);font-size:13px;}
+
+/* SUMMARY */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px;}
+.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);}
+.sum-card .sc-label{font-size:10.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--text-3);margin-bottom:8px;}
+.sum-card .sc-num{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;line-height:1;color:var(--text);}
+.sum-card .sc-sub{font-size:11px;color:var(--text-3);margin-top:6px;}
+.card-zaia .sc-num{color:var(--navy-mid);}
+.card-kh .sc-num{color:var(--brown-mid);}
+.sum-tables{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.sum-tbl{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);}
+.sum-tbl-hd{padding:11px 16px;background:#f8f6f3;border-bottom:1px solid var(--border);font-size:10.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--text-3);}
+.sum-tbl table{width:100%;border-collapse:collapse;}
+.sum-tbl td{padding:8px 16px;font-size:12px;border-bottom:1px solid var(--bg);}
+.sum-tbl tr:last-child td{border-bottom:none;}
+.sum-tbl th{padding:8px 16px;font-size:10px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:var(--text-3);border-bottom:1px solid var(--border);}
+.sk{color:var(--text-2);}
+.sv{font-weight:600;color:var(--text);text-align:right;}
+.sv-z{color:var(--navy-mid);text-align:right;}
+.sv-k{color:var(--brown-mid);text-align:right;}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(15,12,8,.55);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;animation:fadeIn .18s ease;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:10px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:slideUp .2s ease;}
+@keyframes slideUp{from{transform:translateY(16px) scale(.98);opacity:0;}to{transform:translateY(0) scale(1);opacity:1;}}
+.modal-hd{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:1;}
+.modal-hd h2{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;}
+.modal-hd p{font-size:11px;color:var(--text-3);margin-top:2px;}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--text-3);font-size:22px;line-height:1;padding:2px 6px;border-radius:4px;transition:color .15s;margin-left:12px;flex-shrink:0;}
+.modal-close:hover{color:var(--text);}
+.modal-body{padding:20px 24px;display:flex;flex-direction:column;gap:15px;}
+.form-row{display:flex;gap:12px;}
+.fg{display:flex;flex-direction:column;gap:5px;flex:1;}
+.fg label{font-size:10.5px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:var(--text-3);}
+.fg input,.fg select,.fg textarea{padding:8px 12px;border:1px solid var(--border);border-radius:5px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);background:var(--bg);outline:none;transition:border-color .15s,box-shadow .15s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--navy-mid);background:#fff;box-shadow:0 0 0 3px rgba(44,74,110,.1);}
+.fg textarea{resize:vertical;min-height:76px;}
+.modal-ft{padding:14px 24px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;}
+.btn{padding:8px 20px;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s;}
+.btn-cancel{background:var(--bg);color:var(--text-2);border:1px solid var(--border);}
+.btn-cancel:hover{background:var(--border);}
+.btn-save{background:var(--navy);color:#fff;}
+.btn-save:hover{background:var(--navy-mid);}
+.toast{position:fixed;bottom:28px;right:28px;background:var(--text);color:#fff;padding:10px 18px;border-radius:6px;font-size:13px;font-weight:500;box-shadow:var(--shadow-lg);z-index:999;display:none;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-brand">
+    <h1>Assignment Log</h1>
+    <p>Aizaz Khan</p>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('all',this)">All <span class="tab-count" id="tc-all">0</span></button>
+    <button class="nav-tab" onclick="switchTab('zaia',this)">ZAIA Int'l Consultancy <span class="tab-count" id="tc-zaia">0</span></button>
+    <button class="nav-tab" onclick="switchTab('kh',this)">KH / KIMC <span class="tab-count" id="tc-kh">0</span></button>
+    <button class="nav-tab" onclick="switchTab('summary',this)">Summary</button>
+  </nav>
+  <div class="header-actions">
+    <button class="btn-add" onclick="openModal()"><span class="plus">+</span> Add Assignment</button>
+  </div>
+</header>
+
+<div class="controls-bar" id="controls-bar">
+  <div class="search-wrap">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="search-input" placeholder="Search assignments…" oninput="render()">
+  </div>
+  <div class="filter-group" id="status-filter">
+    <button class="filter-btn f-active" onclick="setStatus('all',this)">All</button>
+    <button class="filter-btn" onclick="setStatus('completed',this)">Completed</button>
+    <button class="filter-btn" onclick="setStatus('submitted',this)">Submitted</button>
+    <button class="filter-btn" onclick="setStatus('on-going',this)">On-Going</button>
+    <button class="filter-btn" onclick="setStatus('operational',this)">Operational</button>
+  </div>
+  <div class="sector-chips" id="sector-chips"></div>
+  <span class="record-count" id="record-count"></span>
+</div>
+
+<main class="content" id="main-content"></main>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-hd">
+      <div><h2 id="modal-title">New Assignment</h2><p id="modal-sub">Fill in the details below</p></div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="fg" style="flex:3">
+          <label>Assignment Title *</label>
+          <input id="f-title" type="text" placeholder="e.g. Punjab Roads O&M PPP Advisory">
+        </div>
+        <div class="fg">
+          <label>Entity *</label>
+          <select id="f-client">
+            <option value="zaia">ZAIA Int'l</option>
+            <option value="kh">KH / KIMC</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Description / Scope</label>
+        <textarea id="f-desc" placeholder="Brief scope or context…"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label>Sector</label>
+          <select id="f-sector">
+            <option value="infrastructure">Infrastructure</option>
+            <option value="transport">Transport</option>
+            <option value="energy">Energy</option>
+            <option value="health">Health</option>
+            <option value="policy">Policy</option>
+            <option value="advisory">Advisory</option>
+            <option value="industrial">Industrial</option>
+            <option value="finance">Finance</option>
+            <option value="operational">Operational</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Status</label>
+          <select id="f-status">
+            <option value="Completed">Completed</option>
+            <option value="Submitted">Submitted</option>
+            <option value="On-Going">On-Going</option>
+            <option value="Operational">Operational</option>
+            <option value="Ongoing">Ongoing</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Date</label>
+          <input id="f-date" type="text" placeholder="e.g. Feb 2026">
+        </div>
+      </div>
+      <div class="fg">
+        <label>Deliverables <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-3)">(semicolon-separated)</span></label>
+        <input id="f-deliver" type="text" placeholder="e.g. Financial Model; Pitch Deck; Proposal">
+      </div>
+      <div class="fg">
+        <label>Notes / Client</label>
+        <input id="f-notes" type="text" placeholder="e.g. Punjab P4A">
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-save" onclick="saveAssignment()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let data = [
+  // ZAIA Int'l Consultancy — 19 assignments
+  {id:1,client:'zaia',num:1,title:"ZKB Consortium — Tyre-Based Tram (TBT) PPP Bid",desc:"PMA-TNDA-LMBS/01/2026 Lahore Metro Bus Service; JV structure, eligibility, licensing & bid documentation",sector:'transport',deliver:['12-Sheet Financial Model'],status:'On-Going',date:'Feb 2026',notes:'Punjab Masstransit Authority'},
+  {id:2,client:'zaia',num:2,title:"ZKB Consortium — Tyre-Based Tram (TBT) PPP Bid",desc:"PMA-TNDA-LMBS/01/2026 Lahore Metro Bus Service; JV structure, eligibility, licensing & bid documentation",sector:'transport',deliver:['Bid Documentation','JV Structure Note','Eligibility Matrix'],status:'Submitted',date:'Feb 2026',notes:'Punjab Masstransit Authority'},
+  {id:3,client:'zaia',num:3,title:"Punjab Roads O&M PPP — Five Corridor Bid Advisory",desc:"~385 km, 16 toll plazas. Transaction detail slides, corridor map, 15-day bid prep Gantt",sector:'infrastructure',deliver:['Transaction Slides','Corridor Map','Bid Gantt','PPP Structure Note'],status:'Submitted',date:'Feb 2026',notes:'Punjab P4A'},
+  {id:4,client:'zaia',num:4,title:"Punjab Roads O&M PPP — Financial Model Group 1",desc:"Operations & Maintenance of Muridke-Narowal (80 km) · Narowal-Shakkar Garh (33 km)",sector:'infrastructure',deliver:['Financial Model for Advisory'],status:'Completed',date:'Feb 2026',notes:'Punjab P4A'},
+  {id:5,client:'zaia',num:5,title:"Punjab Roads O&M PPP — Financial Model Group 3",desc:"Operations & Maintenance of Bahawalpur-Yazman (42 km) · Yazman-Ahmadpur (43 km)",sector:'infrastructure',deliver:['Financial Model for Advisory'],status:'Completed',date:'Feb 2026',notes:'Punjab P4A'},
+  {id:6,client:'zaia',num:6,title:"Punjab Roads O&M PPP — Financial Model Group 7",desc:"Operations & Maintenance of Raiwind-Changa Manga (27 km) · Gajjumatta Kasur Road (27 km)",sector:'infrastructure',deliver:['Financial Model for Advisory'],status:'Completed',date:'Feb 2026',notes:'Punjab P4A'},
+  {id:7,client:'zaia',num:7,title:"Punjab Roads O&M PPP — Financial Model Group 10",desc:"Operations & Maintenance of Faisalabad-Sumundri-Rajhana (32 km) · Canal Expressway Faisalabad (31 km)",sector:'infrastructure',deliver:['Financial Model for Advisory'],status:'Completed',date:'Feb 2026',notes:'Punjab P4A'},
+  {id:8,client:'zaia',num:8,title:"Punjab Roads O&M PPP — Financial Model Group 11",desc:"Operations & Maintenance of Faisalabad Ring Road, Four Sections (97 km)",sector:'infrastructure',deliver:['Financial Model for Advisory'],status:'Completed',date:'Feb 2026',notes:'Punjab P4A'},
+  {id:9,client:'zaia',num:9,title:"Punjab P4A — Metro PPP Outsourcing Proposal",desc:"Outsourcing Lahore Metro operations under PPP framework",sector:'transport',deliver:['Advisory Proposal','PPP Structuring Note'],status:'Completed',date:'Feb 2026',notes:'Punjab P4A'},
+  {id:10,client:'zaia',num:10,title:"Punjab 500-Bed Hospital DBFO Proposal",desc:"Design-Build-Finance-Operate for Secretary Finance Punjab; Turkey HTP & UAE O&M benchmarks",sector:'health',deliver:['DBFO Proposal','International Benchmarking Deck','O&M Model'],status:'Completed',date:'Mar 2026',notes:'Sec. Finance Punjab'},
+  {id:11,client:'zaia',num:11,title:"Demand-Responsive Transit (DRT) Pitch Deck",desc:"PPP pitch for bi-articulated bus fleet, DRT model for Punjab / DFI audiences",sector:'transport',deliver:['Pitch Deck','Fleet & Cost Model'],status:'Completed',date:'Mar 2026',notes:'Punjab Government'},
+  {id:12,client:'zaia',num:12,title:"DISCO Privatisation — CEO Briefing (IESCO, GEPCO, FESCO)",desc:"Phase I DISCO privatisation briefing; ZKB featured as investment advisor",sector:'energy',deliver:['CEO Briefing Document'],status:'Completed',date:'Jan 2026',notes:'ZKB Consortium'},
+  {id:13,client:'zaia',num:13,title:"Infrastructure Procurement Cost Estimation Model",desc:"14 projects — water supply, treatment & road rehabilitation; PKR 81Bn+; AIIB-KPCIP & ADB",sector:'infrastructure',deliver:['14-Tab Excel Cost Model / Costing Sheet for ZKB Financial Model'],status:'Completed',date:'Feb 2026',notes:'ZKB'},
+  {id:14,client:'zaia',num:14,title:"ZKB Internal Comprehensive Financial Model",desc:"Operational-level comprehensive financial model",sector:'operational',deliver:['21-Tab Excel FM / ZKB Financial Model'],status:'On-Going',date:'Feb 2026',notes:'ZKB'},
+  {id:15,client:'zaia',num:15,title:"Swat Motorway — Comprehensive Financial Model Update",desc:"Updated comprehensive financial model for Swat Expressway project",sector:'infrastructure',deliver:['Comprehensive Financial Model Update'],status:'Completed',date:'Jan 2026',notes:'ZKB'},
+  {id:16,client:'zaia',num:16,title:"Swat Motorway — Comprehensive Equity Recoup Model",desc:"Equity recoupment financial modelling for Swat Motorway transaction",sector:'infrastructure',deliver:['Comprehensive Financial Model'],status:'Completed',date:'Jan 2026',notes:'ZKB'},
+  {id:17,client:'zaia',num:17,title:"Swat Motorway — Transaction Documentation Review",desc:"Comprehensive legal due diligence on transaction documentation",sector:'infrastructure',deliver:['Comprehensive Legal DD'],status:'On-Going',date:'Jan 2026',notes:'ZKB'},
+  {id:18,client:'zaia',num:18,title:"ZKB PPP / O&M Profile of Projects",desc:"Comprehensive project profiles with transaction structures for ZKB portfolio",sector:'infrastructure',deliver:['Comprehensive Project Profiles with Transaction Structures'],status:'Completed',date:'Feb 2026',notes:'ZKB'},
+  {id:19,client:'zaia',num:19,title:"ZKB Consultancy Engagement Letters",desc:"Engagement letters covering financial scope with ZKB",sector:'operational',deliver:['Engagement Letters for Financial Scope with ZKB'],status:'Completed',date:'Feb 2026',notes:'ZKB'},
+  // KH / KIMC — 4 assignments
+  {id:20,client:'kh',num:1,title:"KCM KANT Project — Fibre Cement & AAC Complex, M-3 SEZ",desc:"Manufacturing complex at M-3 Industrial City SEZ, Faisalabad; full project development & financial structuring",sector:'industrial',deliver:['Gantt Chart','Company Profile','Consultancy Engagement Proposal'],status:'Ongoing',date:'Jan 2026',notes:'KCM / KIMC'},
+  {id:21,client:'kh',num:2,title:"Fibre Cement & Asbestos Import Trade Data Analysis",desc:"HS code import trade data for fibre cement & asbestos substitutes; market sizing for KCM KANT",sector:'industrial',deliver:['Trade Data Analysis','HS Code Matrix'],status:'Completed',date:'Nov 2025',notes:'KCM / KIMC'},
+  {id:22,client:'kh',num:3,title:"SEZ Investment Framework Advisory — M-3 Industrial City",desc:"Review & advisory on SEZ investment frameworks for KCM KANT at M-3 Industrial City",sector:'finance',deliver:['Framework Advisory Note'],status:'Completed',date:'Oct 2025',notes:'KCM / KIMC'},
+  {id:23,client:'kh',num:4,title:"World Bank CVs — Ali Awais (Legal) & Aizaz Khan (Financial Expert)",desc:"World Bank-compliant CVs for proposal submissions",sector:'advisory',deliver:['IFC Consultancy — Technical Proposal Input'],status:'Completed',date:'Nov 2025',notes:'CDA Water Meters — IFC Consultancy'},
+];
+
+let nextId=24, activeTab='all', activeStatus='all', activeSectors=new Set(), editingId=null;
+const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const allSectors=()=>[...new Set(data.map(d=>d.sector))].sort();
+const sk=s=>(s||'').toLowerCase().replace(/[-\s]/g,'');
+
+function filtered(){
+  const q=(document.getElementById('search-input')||{value:''}).value.toLowerCase();
+  return data.filter(a=>{
+    if(activeTab!=='all'&&a.client!==activeTab)return false;
+    if(activeStatus!=='all'&&sk(a.status)!==sk(activeStatus))return false;
+    if(activeSectors.size&&!activeSectors.has(a.sector))return false;
+    if(q&&![a.title,a.desc,a.notes,...(a.deliver||[])].join(' ').toLowerCase().includes(q))return false;
+    return true;
+  });
+}
+
+function switchTab(tab,el){
+  activeTab=tab;
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('controls-bar').style.display=tab==='summary'?'none':'';
+  render();
+}
+
+function setStatus(s,el){
+  activeStatus=s;
+  document.querySelectorAll('#status-filter .filter-btn').forEach(b=>b.classList.remove('f-active'));
+  el.classList.add('f-active');
+  render();
+}
+
+function toggleSector(s){
+  activeSectors.has(s)?activeSectors.delete(s):activeSectors.add(s);
+  render();
+}
+
+function renderChips(){
+  const el=document.getElementById('sector-chips');
+  if(!el)return;
+  el.innerHTML=allSectors().map(s=>`<button class="chip ${activeSectors.has(s)?'chip-on':''}" onclick="toggleSector('${s}')">${s.charAt(0).toUpperCase()+s.slice(1)}</button>`).join('');
+}
+
+function rowHtml(a){
+  return `<tr>
+    <td class="td-num ${a.client==='kh'?'kh':''}">${a.num}</td>
+    <td><div class="title-main">${esc(a.title)}</div>${a.desc?`<div class="title-sub">${esc(a.desc)}</div>`:''}</td>
+    <td><span class="sector-pill s-${a.sector}">${a.sector}</span></td>
+    <td><div class="deliver-tags">${(a.deliver||[]).map(d=>`<span class="dtag">${esc(d)}</span>`).join('')}</div></td>
+    <td><span class="status-badge st-${sk(a.status)}">${esc(a.status)}</span></td>
+    <td class="date-cell">${esc(a.date||'—')}</td>
+    <td class="notes-cell">${esc(a.notes||'')}</td>
+    <td><div class="row-actions">
+      <button class="btn-edit" onclick="editRow(${a.id})">Edit</button>
+      <button class="btn-del"  onclick="delRow(${a.id})">Del</button>
+    </div></td>
+  </tr>`;
+}
+
+function sectionHtml(key,label,cls,rows){
+  if(!rows.length)return '';
+  return `<div class="client-section">
+    <div class="client-heading">
+      <span class="badge ${cls}">${label}</span>
+      <div class="stripe"></div>
+      <span class="count">${rows.length} assignment${rows.length!==1?'s':''}</span>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th style="width:36px">#</th><th style="width:35%">Assignment</th>
+        <th style="width:9%">Sector</th><th style="width:24%">Deliverables</th>
+        <th style="width:9%">Status</th><th style="width:7%">Date</th>
+        <th style="width:10%">Notes / Client</th><th style="width:60px"></th>
+      </tr></thead>
+      <tbody>${rows.map(rowHtml).join('')}</tbody>
+    </table></div>
+  </div>`;
+}
+
+function summaryHtml(){
+  const z=data.filter(d=>d.client==='zaia'),k=data.filter(d=>d.client==='kh');
+  const cntZ=s=>z.filter(a=>sk(a.status).includes(s.replace('-',''))).length;
+  const cntK=s=>k.filter(a=>sk(a.status).includes(s.replace('-',''))).length;
+  const secs=allSectors();
+  const statuses=[['Completed','completed'],['Submitted','submitted'],['On-Going / Ongoing','ongoing'],['Operational','operational']];
+  return `
+    <div class="summary-grid">
+      <div class="sum-card"><div class="sc-label">Total Assignments</div><div class="sc-num">${data.length}</div><div class="sc-sub">Across both entities</div></div>
+      <div class="sum-card card-zaia"><div class="sc-label">ZAIA Int'l Consultancy</div><div class="sc-num">${z.length}</div><div class="sc-sub">${cntZ('completed')} completed · ${cntZ('submitted')} submitted · ${cntZ('ongoing')} on-going</div></div>
+      <div class="sum-card card-kh"><div class="sc-label">KH / KIMC</div><div class="sc-num">${k.length}</div><div class="sc-sub">${cntK('completed')} completed · ${cntK('ongoing')} ongoing</div></div>
+    </div>
+    <div class="sum-tables">
+      <div class="sum-tbl">
+        <div class="sum-tbl-hd">By Status</div>
+        <table><thead><tr><th>Status</th><th class="sv-z">ZAIA</th><th class="sv-k">KH/KIMC</th><th class="sv">Total</th></tr></thead>
+        <tbody>${statuses.map(([l,key])=>{
+          const zv=z.filter(a=>sk(a.status).includes(key.replace('-',''))).length;
+          const kv=k.filter(a=>sk(a.status).includes(key.replace('-',''))).length;
+          return `<tr><td class="sk">${l}</td><td class="sv sv-z">${zv||'—'}</td><td class="sv sv-k">${kv||'—'}</td><td class="sv">${(zv+kv)||'—'}</td></tr>`;
+        }).join('')}</tbody></table>
+      </div>
+      <div class="sum-tbl">
+        <div class="sum-tbl-hd">By Sector</div>
+        <table><thead><tr><th>Sector</th><th class="sv-z">ZAIA</th><th class="sv-k">KH/KIMC</th><th class="sv">Total</th></tr></thead>
+        <tbody>${secs.map(s=>{
+          const zv=z.filter(a=>a.sector===s).length,kv=k.filter(a=>a.sector===s).length;
+          return `<tr><td class="sk">${s.charAt(0).toUpperCase()+s.slice(1)}</td><td class="sv sv-z">${zv||'—'}</td><td class="sv sv-k">${kv||'—'}</td><td class="sv">${zv+kv}</td></tr>`;
+        }).join('')}</tbody></table>
+      </div>
+    </div>`;
+}
+
+function render(){
+  document.getElementById('tc-all').textContent=data.length;
+  document.getElementById('tc-zaia').textContent=data.filter(d=>d.client==='zaia').length;
+  document.getElementById('tc-kh').textContent=data.filter(d=>d.client==='kh').length;
+  renderChips();
+  const mc=document.getElementById('main-content');
+  if(activeTab==='summary'){mc.innerHTML=summaryHtml();return;}
+  const f=filtered();
+  document.getElementById('record-count').textContent=`${f.length} record${f.length!==1?'s':''}`;
+  const clients=activeTab==='all'
+    ?[['zaia',"ZAIA Int'l Consultancy",'zaia'],['kh','KH / KIMC','kh']]
+    :activeTab==='zaia'?[['zaia',"ZAIA Int'l Consultancy",'zaia']]:[['kh','KH / KIMC','kh']];
+  mc.innerHTML=f.length
+    ?clients.map(([key,label,cls])=>sectionHtml(key,label,cls,f.filter(a=>a.client===key))).join('')
+    :`<div class="empty-state">No assignments match the current filters.</div>`;
+}
+
+function openModal(clientKey){
+  editingId=null;
+  document.getElementById('modal-title').textContent='New Assignment';
+  document.getElementById('modal-sub').textContent='Fill in the details below';
+  ['f-title','f-desc','f-date','f-deliver','f-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-client').value=clientKey||(activeTab!=='all'&&activeTab!=='summary'?activeTab:'zaia');
+  document.getElementById('f-sector').value='infrastructure';
+  document.getElementById('f-status').value='Completed';
+  document.getElementById('overlay').classList.add('open');
+  setTimeout(()=>document.getElementById('f-title').focus(),120);
+}
+
+function editRow(id){
+  const a=data.find(x=>x.id===id);if(!a)return;
+  editingId=id;
+  document.getElementById('modal-title').textContent='Edit Assignment';
+  document.getElementById('modal-sub').textContent='Update the details below';
+  document.getElementById('f-title').value=a.title;
+  document.getElementById('f-client').value=a.client;
+  document.getElementById('f-desc').value=a.desc||'';
+  document.getElementById('f-sector').value=a.sector;
+  document.getElementById('f-status').value=a.status;
+  document.getElementById('f-date').value=a.date||'';
+  document.getElementById('f-deliver').value=(a.deliver||[]).join('; ');
+  document.getElementById('f-notes').value=a.notes||'';
+  document.getElementById('overlay').classList.add('open');
+  setTimeout(()=>document.getElementById('f-title').focus(),120);
+}
+
+function closeModal(){document.getElementById('overlay').classList.remove('open');}
+
+function saveAssignment(){
+  const title=document.getElementById('f-title').value.trim();
+  if(!title){document.getElementById('f-title').focus();return;}
+  const clientVal=document.getElementById('f-client').value;
+  const obj={client:clientVal,title,desc:document.getElementById('f-desc').value.trim(),sector:document.getElementById('f-sector').value,status:document.getElementById('f-status').value,date:document.getElementById('f-date').value.trim(),deliver:document.getElementById('f-deliver').value.split(';').map(s=>s.trim()).filter(Boolean),notes:document.getElementById('f-notes').value.trim()};
+  if(editingId){
+    const idx=data.findIndex(a=>a.id===editingId);
+    data[idx]={...data[idx],...obj};
+    toast('Assignment updated');
+  } else {
+    const maxNum=Math.max(0,...data.filter(d=>d.client===clientVal).map(d=>d.num));
+    data.push({id:nextId++,num:maxNum+1,...obj});
+    toast('Assignment added');
+  }
+  closeModal();render();
+}
+
+function delRow(id){
+  if(!confirm('Remove this assignment?'))return;
+  const client=data.find(a=>a.id===id)?.client;
+  data=data.filter(a=>a.id!==id);
+  let n=1;data.filter(d=>d.client===client).forEach(d=>d.num=n++);
+  toast('Removed');render();
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2200);
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeModal();
+  if((e.metaKey||e.ctrlKey)&&e.key==='k'){openModal();e.preventDefault();}
+});
+document.getElementById('overlay').addEventListener('click',e=>{
+  if(e.target===document.getElementById('overlay'))closeModal();
+});
+
+render();
+</script>
+</body>
+</html>
